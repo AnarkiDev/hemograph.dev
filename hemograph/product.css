@@ -74,7 +74,18 @@ section {
   padding-inline: var(--pad);
 }
 header {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  background: transparent;
+  pointer-events: none;
+  container-type: scroll-state;
   height: clamp(76px, 6.6vw, 120px);
+}
+@container scroll-state(stuck: none) {
+  header > .brand {
+    pointer-events: auto;
+  }
 }
 header > .brand,
 footer .brand {
