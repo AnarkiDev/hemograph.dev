@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en" data-anarki-ui="0.5.0-draft-f9eae53ab3912321">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Hemograph — Anarki</title>
+    <meta
+      name="description"
+      content="Explore Hemograph, a real-time chart engine written in Blood. Try five chart views and compare rendering benchmarks."
+    />
+    <link
+      rel="preload"
+      href="archivo.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="ui.css" />
+    <link rel="stylesheet" href="forms.css" />
+    <script defer src="ui.js"></script>
+    <link rel="stylesheet" href="hemograph/product.css" />
+    <script type="module" src="hemograph/product.js"></script>
+  </head>
+  <body id="top" class="a-page hg a-form-black">
+    <header>
+      <a href="https://anarki.dev/" aria-label="Hemograph by Anarki">
+        <svg viewBox="0 0 129 116" aria-hidden="true">
+          <path
+            d="M20 0H51V41H99V0H129V84L99 86V63H51V90L20 92Z M0 101L31 99V116H0Z M79 95L109 93V116H79Z"
+          />
+        </svg>
+      </a>
+    </header>
+    <main class="wrap">
+      <section class="hero">
+        <h1 class="a-display" aria-label="Hemograph">
+          <span>HEMOGRAPH</span><span aria-hidden="true">HEMOGRAPH</span>
+        </h1>
+        <div class="intro">
+          <p>
+            A real-time chart engine built with
+            <a href="https://blood-lang.org/">Blood</a>
+          </p>
+          <a href="#benchmarks" class="jump">See benchmarks</a>
+        </div>
+      </section>
+      <section id="charts" aria-label="Chart types">
+        <div class="tools">
+          <div id="types" role="group" aria-label="Chart type"></div>
+          <div class="controls">
+            <details id="performance">
+              <summary>
+                <span><b id="actual">–</b> FPS</span
+                ><span><b id="capacity">–</b> CPU est.</span>
+              </summary>
+              <p>
+                FPS counts chart frames drawn each second at the browser’s
+                refresh rate. CPU est. divides 1,000 ms by the average CPU time
+                per draw. It excludes GPU completion, compositing and other page
+                work, so it’s an estimate of CPU capacity only.
+              </p>
+            </details>
+            <button
+              id="expand"
+              aria-label="Expand chart"
+              aria-expanded="false"
+              aria-controls="plot"
+            >
+              <svg viewBox="0 0 20 20" aria-hidden="true">
+                <path d="M2 8V2h6m4 0h6v6m0 4v6h-6m-4 0H2v-6" />
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div
+          id="plot"
+          tabindex="0"
+          aria-label="Simulated chart. Arrow keys pan and zoom. Double-click to reset."
+        ></div>
+        <div class="caption">
+          <span>Simulated data</span>
+          <div id="ranges" role="group" aria-label="Time range"></div>
+        </div>
+      </section>
+      <section
+        id="benchmarks"
+        class="a-inverse a-form-red"
+        aria-labelledby="bench-title"
+      >
+        <h2 class="a-section" id="bench-title">Benchmarks</h2>
+        <div class="pick">
+          <span id="load-label">Workload</span>
+          <div
+            class="inverse-controls"
+            id="load"
+            role="group"
+            aria-labelledby="load-label"
+            aria-describedby="configuration"
+          ></div>
+          <span id="action-label">Action</span>
+          <div
+            class="inverse-controls"
+            id="action"
+            role="group"
+            aria-labelledby="action-label"
+          ></div>
+          <p id="configuration"></p>
+        </div>
+        <div id="scores">
+          <div class="metrics" id="ratios" aria-live="polite"></div>
+          <div id="bars"></div>
+        </div>
+        <details class="method">
+          <summary>Test setup and raw results</summary>
+          <p>
+            Recorded on 26 December 2026 on an Apple M5 Pro in Chromium
+            149.0.7827.55 at 1400 × 800, 2× pixel density. The display refresh
+            limit was disabled. Canvas 2D and Hemograph frames counted only
+            after rendering finished. Candle and indicator counts are per chart.
+            Results depend on hardware and workload.
+          </p>
+          <a download href="hemograph/results.json">Download results ↓</a>
+        </details>
+      </section>
+      <section id="engine">
+        <h2 class="a-section">Inside the engine</h2>
+        <p>
+          Blood computes candle geometry and indicators in WebAssembly. WebGL 2
+          draws the result. Try the engine with a simulated market, or run four
+          charts together.
+        </p>
+        <div class="engineTools">
+          <div id="markets" role="group" aria-label="Market layout"></div>
+          <button id="reset" hidden>Back to live</button>
+        </div>
+        <div
+          id="stage"
+          tabindex="0"
+          aria-label="Interactive Hemograph demo. Arrow keys pan and zoom. End returns to live."
+        ></div>
+        <p class="hint">
+          Drag to pan · Scroll or pinch to zoom · Double-click to return to live
+        </p>
+      </section>
+    </main>
+    <footer>
+      <a class="brand" href="https://anarki.dev/" aria-label="Anarki">
+        <svg viewBox="0 0 100.43 100" aria-hidden="true">
+          <defs>
+            <clipPath id="ht">
+              <path d="M-20 -10H140V65.2L-20 76.6Z" />
+            </clipPath>
+            <clipPath id="hb">
+              <path d="M-20 76.6L140 65.2V120H-20Z" />
+            </clipPath>
+          </defs>
+          <g id="anarki-mark">
+            <g class="t">
+              <path
+                clip-path="url(#ht)"
+                d="M100.43 64.41 26.04 69.73 49.88 0H78.36L100.43 64.41ZM52.39 57.91H74.99L68.89 37.51Q68.44 36.12 67.84 34.03Q67.24 31.94 66.6 29.5Q65.96 27.06 65.32 24.63Q64.68 22.2 64.15 20.29H63.24Q62.66 22.76 61.8 25.92Q60.94 29.08 60.07 32.16Q59.21 35.23 58.49 37.51ZM0 100 7.54 77.94 81.94 72.63 91.32 100H66.6L61.62 83.83H28.74L23.79 100Z"
+              />
+            </g>
+            <g class="b">
+              <path
+                clip-path="url(#hb)"
+                d="M100.43 64.41 26.04 69.73 49.88 0H78.36L100.43 64.41ZM52.39 57.91H74.99L68.89 37.51Q68.44 36.12 67.84 34.03Q67.24 31.94 66.6 29.5Q65.96 27.06 65.32 24.63Q64.68 22.2 64.15 20.29H63.24Q62.66 22.76 61.8 25.92Q60.94 29.08 60.07 32.16Q59.21 35.23 58.49 37.51ZM0 100 7.54 77.94 81.94 72.63 91.32 100H66.6L61.62 83.83H28.74L23.79 100Z"
+              />
+            </g>
+          </g>
+        </svg>
+      </a>
+      <p>Built by Anarki in <a href="https://blood-lang.org/">Blood</a></p>
+    </footer>
+  </body>
+</html>
