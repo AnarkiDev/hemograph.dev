@@ -120,8 +120,12 @@ h1 span + span {
   margin-top: 1.6vw;
 }
 .intro p {
+  font: var(--type-section);
   font-size: clamp(21px, 2.1vw, 42px);
   letter-spacing: -0.03em;
+}
+.intro a.a-button.primary:hover {
+  background: var(--color-text);
 }
 .intro p a {
   color: var(--r);
