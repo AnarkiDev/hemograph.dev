@@ -37,6 +37,7 @@ button {
 }
 button:hover,
 a:hover,
+header .brand:hover,
 #types button:hover,
 #ranges button:hover {
   color: var(--r);
@@ -51,7 +52,7 @@ footer,
 #ranges,
 .engineTools,
 #markets,
-header a,
+header .brand,
 footer .brand,
 button,
 .row {
@@ -75,7 +76,7 @@ section {
 header {
   height: clamp(76px, 6.6vw, 120px);
 }
-header > a,
+header > .brand,
 footer .brand {
   min-width: 44px;
   min-height: 44px;
