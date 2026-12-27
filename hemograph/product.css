@@ -4,6 +4,8 @@
   --g: var(--color-muted);
   --w: var(--color-text);
   --pad: var(--layout-product-gutter);
+  --header-height: clamp(76px, 6.6vw, 120px);
+  scroll-padding-top: var(--header-height);
   color-scheme: dark;
   scroll-behavior: smooth;
 }
@@ -77,10 +79,26 @@ header {
   position: sticky;
   top: 0;
   z-index: 4;
-  background: transparent;
   pointer-events: none;
   container-type: scroll-state;
-  height: clamp(76px, 6.6vw, 120px);
+  height: var(--header-height);
+}
+header::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 -28px;
+  z-index: -1;
+  background: var(--k);
+  -webkit-mask: linear-gradient(#000 55%, transparent);
+  mask: linear-gradient(#000 55%, transparent);
+}
+header.over-benchmarks::before {
+  background: linear-gradient(175.91deg,
+    var(--k) var(--red-start), var(--r) var(--red-start),
+    var(--r) var(--red-end), var(--k) var(--red-end));
+}
+header.on-red .brand {
+  color: var(--k);
 }
 @container scroll-state(stuck: none) {
   header > .brand {
@@ -482,8 +500,8 @@ footer {
   }
 }
 @media (min-width: 950px) and (min-aspect-ratio: 8/5) {
-  header {
-    height: 5.7vw;
+  :root {
+    --header-height: 5.7vw;
   }
   .hero {
     padding-block: 2.6vw 3.2vw;

@@ -19,6 +19,33 @@ function fit() {
 document.fonts.ready.then(fit);
 window.addEventListener("resize", fit);
 fit();
+
+const header = document.querySelector("header");
+const benchmarks = $("benchmarks");
+const logo = header.querySelector("svg");
+function syncHeader() {
+  const { top, bottom, width } = benchmarks.getBoundingClientRect();
+  const overlaps = bottom > 0 && top < header.offsetHeight + 28;
+  header.classList.toggle("over-benchmarks", overlaps);
+  if (!overlaps) {
+    header.classList.remove("on-red");
+    return;
+  }
+  // Project the left ends of the diagonal section edges onto the gradient axis.
+  const slope = 0.0714; // --shape-slope, expressed as a fraction of viewport width
+  const rise = innerWidth * slope;
+  const scale = width / Math.hypot(width, rise);
+  const mark = logo.getBoundingClientRect();
+  const y = mark.top + mark.height / 2 - rise * (1 - (mark.left + mark.width / 2) / width);
+  header.style.setProperty("--red-start", (top + rise) * scale + "px");
+  header.style.setProperty("--red-end", bottom * scale + "px");
+  header.classList.toggle("on-red", top <= y && y < bottom - rise);
+}
+window.addEventListener("scroll", syncHeader, { passive: true });
+window.addEventListener("resize", syncHeader);
+new ResizeObserver(syncHeader).observe(benchmarks);
+syncHeader();
+
 function group(id, names, select, icons = [], initial = 0) {
   const buttons = names.map((name, i) => {
     const b = document.createElement("button");
