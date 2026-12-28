@@ -22,6 +22,7 @@
       <b>Hemograph docs</b>
       <a href="#install">Install</a>
       <a href="#agent">Agent prompt</a>
+      <a href="#pin">Pin for CI</a>
       <a href="#start">First chart</a>
       <a href="#data">Chart types</a>
       <a href="#updates">Live updates</a>
@@ -30,10 +31,10 @@
     <article class="stack">
       <div class="kicker">Developer guide / v0.1.0</div>
       <h1 class="a-display" id="install">Install Hemograph</h1>
-      <p>Run this in your web app’s package directory. The versioned package comes directly from hemograph.dev and includes TypeScript types and the WebAssembly engine.</p>
+      <p>Run this in your web app’s package directory. npm downloads the latest stable SDK directly from hemograph.dev, including TypeScript types and the WebAssembly engine. Run the same command again to upgrade.</p>
       <div class="codebox">
         <div class="between"><b>Terminal</b><button class="a-button secondary" aria-label="Copy install command">Copy</button></div>
-        <pre>npm install https://hemograph.dev/downloads/anarkidev-hemograph-0.1.0.tgz</pre>
+        <pre>npm install https://hemograph.dev</pre>
       </div>
       <h2 class="a-section" id="agent">Use it across your app</h2>
       <p>Installation adds a dependency. Give this prompt to your coding agent to migrate existing charts and set the default for new ones.</p>
@@ -41,11 +42,17 @@
         <div class="between"><b>Agent prompt</b><button class="a-button primary" aria-label="Copy agent prompt">Copy prompt</button></div>
         <pre id="agent-prompt">Read https://hemograph.dev/docs/ and follow this project’s instructions. Install @anarkidev/hemograph with the command below, using the project’s package manager if different.
 
-npm install https://hemograph.dev/downloads/anarkidev-hemograph-0.1.0.tgz
+npm install https://hemograph.dev
 
 Inventory every chart. Create one shared chart component using createChart and make it the default for new time-series charts. Migrate each compatible line, area, bar, step and candlestick chart. Preserve data, units, formatting, interactions, accessibility, responsive layouts and loading, empty and error states.
 
 Mount only in the browser. Use setData for updates and destroy on unmount, including delayed initialization. Preserve a readable fallback when WebGL 2 or WebAssembly is unavailable. Keep unsupported charts intact and explain any gaps. Remove dependencies only after checking for remaining imports. Document the default in the project guide, run the build and tests, and verify each migrated chart on desktop and mobile.</pre>
+      </div>
+      <h2 class="a-section" id="pin">Pin a version for CI</h2>
+      <p>The domain points to the latest release. When it changes, a clean install from an older lockfile can fail its integrity check. For reproducible builds, install this fixed URL and commit the lockfile. Review and commit lockfile changes on upgrades.</p>
+      <div class="codebox">
+        <div class="between"><b>Version 0.1.0</b><button class="a-button secondary" aria-label="Copy pinned install command">Copy</button></div>
+        <pre>npm install https://hemograph.dev/downloads/anarkidev-hemograph-0.1.0.tgz</pre>
       </div>
       <h2 class="a-section" id="start">Draw your first chart</h2>
       <p>In a browser app with an ES module bundler such as Vite, add a container with a height and relative positioning. The chart fills it and tracks size changes.</p>
@@ -95,7 +102,7 @@ chart.setData([...rows, next]);
 // In your component’s cleanup handler, call chart.destroy().</pre>
       </div>
       <h2 class="a-section" id="support">Troubleshooting</h2>
-      <p><strong>Install fails.</strong> Use the full download URL above. Commit the dependency and lockfile so teammates and CI install the same release.</p>
+      <p><strong>Install fails.</strong> If a proxy strips npm headers and you get HTML, run <code>npm install https://hemograph.dev/latest.tgz</code>. If a lockfile hash no longer matches, check the release version and use the pinned URL above.</p>
       <p><strong>Chart unavailable.</strong> The renderer requires a browser with WebGL 2 and WebAssembly. Catch initialization errors and show a table or text summary. Check the browser console for security policy restrictions.</p>
       <p><strong>Blank canvas.</strong> Check the container size, timestamps and row format. For fewer than two points, show an empty state. For a working reference, try the <a href="/">Hemograph demo</a>.</p>
     </article>
