@@ -627,7 +627,19 @@ footer p a:hover {
 }
 
 .hg .a-inverse :focus-visible {outline-color:var(--color-ink)}
-.hg header .gallery-link {margin-left:auto;font:var(--type-label)}
+header .gallery-link {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  min-width: 44px;
+  pointer-events: auto;
+  font: var(--type-label);
+}
+header .gallery-link.on-red {
+  color: var(--k);
+  outline-color: var(--k);
+}
+header .gallery-link.on-red:hover { text-decoration: underline; }
 .specimen {display:flow-root;padding-block:20px}
 .specimen #stage {height:370px}
 .specimen #charts:not(.large) #plot {height:300px}

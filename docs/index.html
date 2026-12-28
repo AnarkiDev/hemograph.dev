@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Install Hemograph — Developer guide</title>
+  <meta name="description" content="Install Hemograph, draw your first time series and migrate charts across your web app. Includes a copyable prompt for coding agents.">
+  <link rel="canonical" href="https://hemograph.dev/docs/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta property="og:image" content="https://hemograph.dev/hemograph-share.png">
+  <link rel="stylesheet" href="/ui.css">
+  <link rel="stylesheet" href="docs.css">
+  <script defer src="docs.js"></script>
+</head>
+<body class="a-page">
+  <header class="wrap mast">
+    <a class="wordmark" href="/"><img src="/favicon.svg" width="36" height="36" alt="">Hemograph</a>
+    <a href="/#benchmarks">Benchmarks</a>
+  </header>
+  <main class="wrap manual">
+    <nav class="toc stack" aria-label="On this page">
+      <b>Hemograph docs</b>
+      <a href="#install">Install</a>
+      <a href="#agent">Agent prompt</a>
+      <a href="#start">First chart</a>
+      <a href="#data">Chart types</a>
+      <a href="#updates">Live updates</a>
+      <a href="#support">Troubleshooting</a>
+    </nav>
+    <article class="stack">
+      <div class="kicker">Developer guide / v0.1.0</div>
+      <h1 class="a-display" id="install">Install Hemograph</h1>
+      <p>Run this in your web app’s package directory. The versioned package comes directly from hemograph.dev and includes TypeScript types and the WebAssembly engine.</p>
+      <div class="codebox">
+        <div class="between"><b>Terminal</b><button class="a-button secondary" aria-label="Copy install command">Copy</button></div>
+        <pre>npm install https://hemograph.dev/downloads/anarkidev-hemograph-0.1.0.tgz</pre>
+      </div>
+      <h2 class="a-section" id="agent">Use it across your app</h2>
+      <p>Installation adds a dependency. Give this prompt to your coding agent to migrate existing charts and set the default for new ones.</p>
+      <div class="codebox">
+        <div class="between"><b>Agent prompt</b><button class="a-button primary" aria-label="Copy agent prompt">Copy prompt</button></div>
+        <pre>Read https://hemograph.dev/docs/ and follow this project’s instructions. Install @anarkidev/hemograph with the command below, using the project’s package manager if different.
+
+npm install https://hemograph.dev/downloads/anarkidev-hemograph-0.1.0.tgz
+
+Inventory every chart. Create one shared chart component using createChart and make it the default for new time-series charts. Migrate each compatible line, area, bar, step and candlestick chart. Preserve data, units, formatting, interactions, accessibility, responsive layouts and loading, empty and error states.
+
+Mount only in the browser. Use setData for updates and destroy on unmount, including delayed initialization. Preserve a readable fallback when WebGL 2 or WebAssembly is unavailable. Keep unsupported charts intact and explain any gaps. Remove dependencies only after checking for remaining imports. Document the default in the project guide, run the build and tests, and verify each migrated chart on desktop and mobile.</pre>
+      </div>
+      <h2 class="a-section" id="start">Draw your first chart</h2>
+      <p>In a browser app with an ES module bundler such as Vite, add a container with a height and relative positioning. The chart fills it and tracks size changes.</p>
+      <div class="codebox">
+        <div class="between"><b>HTML</b><button class="a-button secondary" aria-label="Copy container">Copy</button></div>
+        <pre>&lt;div id="chart" role="img" aria-label="Requests per minute"
+  style="position:relative;height:320px;background:#0c0c0c"&gt;&lt;/div&gt;</pre>
+      </div>
+      <div class="codebox">
+        <div class="between"><b>JavaScript</b><button class="a-button secondary" aria-label="Copy chart example">Copy</button></div>
+        <pre>import { createChart } from "@anarkidev/hemograph";
+
+const rows = [12, 14, 11, 18, 15, 21, 19, 24].map((value, i) => ({
+  date: new Date(Date.UTC(2026, 0, 1, 10, i)).toISOString(),
+  value
+}));
+
+const chart = await createChart(document.querySelector("#chart"), {
+  type: "line",
+  interval: 60,
+  decimals: 0,
+  rows
+});</pre>
+      </div>
+      <p>Run the example after the container mounts. In a framework, put the await inside an async function in the client lifecycle. Keep one instance per container and share your component and theme across the app.</p>
+      <h2 class="a-section" id="data">Chart types and data</h2>
+      <p>Pass 2 to 15,000 rows in ascending time order with unique ISO timestamps and finite numbers. Set <code>interval</code> to the number of seconds between points. It defaults to 60.</p>
+      <div class="codebox">
+        <div class="between"><b>Line, area, bar or step</b><button class="a-button secondary" aria-label="Copy point">Copy</button></div>
+        <pre>{ date: "2026-01-01T10:00:00Z", value: 12 }</pre>
+      </div>
+      <p>Set <code>type</code> to <code>"line"</code>, <code>"area"</code>, <code>"bar"</code> or <code>"step"</code>. Bars use time on the horizontal axis. Keep categorical charts, pies and other unsupported views on their existing renderer.</p>
+      <div class="codebox">
+        <div class="between"><b>Candles</b><button class="a-button secondary" aria-label="Copy candle">Copy</button></div>
+        <pre>{ date: "2026-01-01T10:00:00Z", open: 12, high: 16,
+  low: 10, close: 15, volume: 240 }</pre>
+      </div>
+      <p>Use <code>type: "candles"</code> with open, high, low and close prices. To show volume, include it in each row and set <code>volume: true</code> in the options.</p>
+      <p>Set <code>theme: { main: "#ff3d1f" }</code> to choose the series color. Use six-digit hex colors. For tooltips, <code>onHover(row)</code> receives the current row or <code>null</code>.</p>
+      <h2 class="a-section" id="updates">Live updates and cleanup</h2>
+      <p>Pass the full updated window in a fresh array. Replace changed row objects and keep the latest 15,000 points at most. When the type changes, destroy the old instance and create a new one.</p>
+      <div class="codebox">
+        <div class="between"><b>JavaScript</b><button class="a-button secondary" aria-label="Copy data update">Copy</button></div>
+        <pre>const next = { date: "2026-01-01T10:08:00Z", value: 27 };
+chart.setData([...rows, next]);
+
+// In your component’s cleanup handler, call chart.destroy().</pre>
+      </div>
+      <h2 class="a-section" id="support">Troubleshooting</h2>
+      <p><strong>Install fails.</strong> Use the full download URL above. Commit the dependency and lockfile so teammates and CI install the same release.</p>
+      <p><strong>Chart unavailable.</strong> The renderer requires a browser with WebGL 2 and WebAssembly. Catch initialization errors and show a table or text summary. Check the browser console for security policy restrictions.</p>
+      <p><strong>Blank canvas.</strong> Check the container size, timestamps and row format. For fewer than two points, show an empty state. For a working reference, try the <a href="/">Hemograph demo</a>.</p>
+    </article>
+  </main>
+  <span class="status" role="status"></span>
+</body>
+</html>

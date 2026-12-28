@@ -1,0 +1,11 @@
+{
+  "name": "@anarkidev/hemograph",
+  "version": "0.1.0",
+  "description": "Hemograph time-series charts for the browser",
+  "homepage": "https://hemograph.dev/docs/",
+  "private": true,
+  "type": "module",
+  "main": "./index.js",
+  "types": "./index.d.ts",
+  "files": ["index.js", "index.d.ts", "engine.js"]
+}

@@ -23,23 +23,29 @@ fit();
 const header = document.querySelector("header");
 const benchmarks = $("benchmarks");
 const logo = header.querySelector("svg");
+const docsLink = header.querySelector(".gallery-link");
 function syncHeader() {
   const { top, bottom, width } = benchmarks.getBoundingClientRect();
   const overlaps = bottom > 0 && top < header.offsetHeight + 28;
   header.classList.toggle("over-benchmarks", overlaps);
   if (!overlaps) {
     header.classList.remove("on-red");
+    docsLink.classList.remove("on-red");
     return;
   }
   // Project the left ends of the diagonal section edges onto the gradient axis.
   const slope = 0.0714; // --shape-slope, expressed as a fraction of viewport width
   const rise = innerWidth * slope;
   const scale = width / Math.hypot(width, rise);
-  const mark = logo.getBoundingClientRect();
-  const y = mark.top + mark.height / 2 - rise * (1 - (mark.left + mark.width / 2) / width);
+  function onRed(element) {
+    const mark = element.getBoundingClientRect();
+    const y = mark.top + mark.height / 2 - rise * (1 - (mark.left + mark.width / 2) / width);
+    return top <= y && y < bottom - rise;
+  }
   header.style.setProperty("--red-start", (top + rise) * scale + "px");
   header.style.setProperty("--red-end", bottom * scale + "px");
-  header.classList.toggle("on-red", top <= y && y < bottom - rise);
+  header.classList.toggle("on-red", onRed(logo));
+  docsLink.classList.toggle("on-red", onRed(docsLink));
 }
 window.addEventListener("scroll", syncHeader, { passive: true });
 window.addEventListener("resize", syncHeader);
