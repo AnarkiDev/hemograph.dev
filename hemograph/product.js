@@ -24,6 +24,39 @@ const header = document.querySelector("header");
 const benchmarks = $("benchmarks");
 const logo = header.querySelector("svg");
 const docsLink = header.querySelector(".gallery-link");
+const copyAgent = $("copy-agent");
+async function setupAgentCopy() {
+  const label = copyAgent.querySelector("span");
+  const fallback = () => {
+    label.textContent = "Open prompt";
+    copyAgent.setAttribute("aria-label", "Open agent instructions in Docs");
+    copyAgent.onclick = () => location.assign("/docs/#agent");
+  };
+  try {
+    // Load the canonical snippet before the click so clipboard access stays synchronous.
+    const response = await fetch("/docs/");
+    if (!response.ok) throw Error("Docs unavailable");
+    const guide = new DOMParser().parseFromString(await response.text(), "text/html");
+    const prompt = guide.getElementById("agent-prompt")?.textContent.trim();
+    if (!prompt || !navigator.clipboard) return fallback();
+    let timer;
+    copyAgent.onclick = async () => {
+      clearTimeout(timer);
+      try {
+        await navigator.clipboard.writeText(prompt);
+        label.textContent = "Copied!";
+        timer = setTimeout(() => { label.textContent = "Agent instructions"; }, 2000);
+      } catch {
+        fallback();
+      }
+    };
+  } catch {
+    fallback();
+  } finally {
+    copyAgent.disabled = false;
+  }
+}
+setupAgentCopy();
 function syncHeader() {
   const { top, bottom, width } = benchmarks.getBoundingClientRect();
   const overlaps = bottom > 0 && top < header.offsetHeight + 28;
@@ -31,6 +64,7 @@ function syncHeader() {
   if (!overlaps) {
     header.classList.remove("on-red");
     docsLink.classList.remove("on-red");
+    copyAgent.classList.remove("on-red");
     return;
   }
   // Project the left ends of the diagonal section edges onto the gradient axis.
@@ -46,6 +80,7 @@ function syncHeader() {
   header.style.setProperty("--red-end", bottom * scale + "px");
   header.classList.toggle("on-red", onRed(logo));
   docsLink.classList.toggle("on-red", onRed(docsLink));
+  copyAgent.classList.toggle("on-red", onRed(copyAgent));
 }
 window.addEventListener("scroll", syncHeader, { passive: true });
 window.addEventListener("resize", syncHeader);

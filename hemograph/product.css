@@ -628,6 +628,7 @@ footer p a:hover {
 
 .hg .a-inverse :focus-visible {outline-color:var(--color-ink)}
 header .gallery-link {
+  margin-left: auto;
   display: grid;
   place-items: center;
   min-height: 44px;
@@ -640,6 +641,23 @@ header .gallery-link.on-red {
   outline-color: var(--k);
 }
 header .gallery-link.on-red:hover { text-decoration: underline; }
+#copy-agent {
+  pointer-events: auto;
+  margin-left: var(--space-3);
+  color: var(--w);
+}
+#copy-agent svg {
+  height: 16px;
+  fill: none;
+}
+#copy-agent.on-red {
+  background: var(--k);
+  outline-color: var(--k);
+}
+#copy-agent.on-red:hover {
+  color: var(--k);
+  background: var(--w);
+}
 .specimen {display:flow-root;padding-block:20px}
 .specimen #stage {height:370px}
 .specimen #charts:not(.large) #plot {height:300px}
@@ -647,4 +665,13 @@ header .gallery-link.on-red:hover { text-decoration: underline; }
 .specimen .intro {margin:0}
 @media (prefers-reduced-motion:reduce) {
   :root {scroll-behavior:auto}
+}
+#copy-agent span { display: grid; }
+#copy-agent span::before {
+  content: "Agent instructions";
+  visibility: hidden;
+  height: 0;
+}
+@media (max-width: 360px) {
+  #copy-agent { padding-inline: var(--space-2); margin-left: var(--space-1); }
 }
