@@ -1,5 +1,5 @@
 // Run node sdk/pack.mjs after building the site engine and bumping the SDK version.
-import { readFileSync, writeFileSync, mkdtempSync, copyFileSync } from "node:fs";
+import { constants, existsSync, readFileSync, writeFileSync, mkdtempSync, copyFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { execFileSync } from "node:child_process";
@@ -23,4 +23,13 @@ for (const [from, to] of [
 }
 writeFileSync(join(dir, "engine.js"), engine);
 execFileSync("npm", ["pack", "--ignore-scripts", "--pack-destination",
-  fileURLToPath(source("../downloads/"))], {cwd: dir, stdio: "inherit"});
+  dir], {cwd: dir, stdio: "inherit"});
+const { version } = JSON.parse(readFileSync(join(dir, "package.json")));
+const file = `anarkidev-hemograph-${version}.tgz`;
+const built = join(dir, file);
+const release = fileURLToPath(source("../downloads/" + file));
+if (!existsSync(release)) {
+  copyFileSync(built, release, constants.COPYFILE_EXCL);
+} else if (!readFileSync(release).equals(readFileSync(built))) {
+  throw Error("Release already exists with different bytes. Bump the SDK version.");
+}
