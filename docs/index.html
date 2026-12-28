@@ -3,22 +3,60 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Install Hemograph — Developer guide</title>
-  <meta name="description" content="Install Hemograph, draw your first time series and migrate charts across your web app. Includes a copyable prompt for coding agents.">
-  <link rel="canonical" href="https://hemograph.dev/docs/">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <meta property="og:image" content="https://hemograph.dev/hemograph-share.png">
-  <link rel="stylesheet" href="/ui.css">
-  <link rel="stylesheet" href="docs.css">
-  <script defer src="docs.js"></script>
-</head>
-<body class="a-page">
-  <header class="wrap mast">
-    <a class="wordmark" href="/"><img src="/favicon.svg" width="36" height="36" alt="">Hemograph</a>
-    <a href="/#benchmarks">Benchmarks</a>
-  </header>
-  <main class="wrap manual">
-    <nav class="toc stack" aria-label="On this page">
+    <title>Install Hemograph — Developer guide</title>
+    <meta name="description" content="Install Hemograph, draw your first time series and migrate charts across your web app. Includes a copyable prompt for coding agents.">
+    <link rel="canonical" href="https://hemograph.dev/docs/">
+    <meta name="theme-color" content="#0c0c0c">
+    <link rel="icon" type="image/png" sizes="16x16" href="/identity/favicon-16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/identity/favicon-32.png">
+    <link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg">
+    <link rel="apple-touch-icon" sizes="180x180" href="/identity/apple-touch-icon.png">
+    <link rel="manifest" href="/identity/manifest.json">
+    <link rel="image_src" href="https://hemograph.dev/identity/docs-square.png">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Hemograph">
+    <meta property="og:url" content="https://hemograph.dev/docs/">
+    <meta property="og:title" content="Install Hemograph — Developer guide">
+    <meta property="og:description" content="Install Hemograph, draw your first time series and migrate charts across your web app. Includes a copyable prompt for coding agents.">
+    <meta property="og:image" content="https://hemograph.dev/identity/docs-share.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Hemograph developer guide with the install command above a red and white candlestick chart on black.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Install Hemograph — Developer guide">
+    <meta name="twitter:description" content="Install Hemograph, draw your first time series and migrate charts across your web app. Includes a copyable prompt for coding agents.">
+    <meta name="twitter:image" content="https://hemograph.dev/identity/docs-share.png">
+    <meta name="twitter:image:alt" content="Hemograph developer guide with the install command above a red and white candlestick chart on black.">
+    <link rel="stylesheet" href="/ui.css">
+    <link rel="stylesheet" href="/templates.css">
+    <link rel="stylesheet" href="/forms.css">
+    <link rel="stylesheet" href="docs.css">
+    <script defer src="/ui.js"></script>
+    <script defer src="docs.js"></script>
+  <link rel="stylesheet" href="/agent.css">
+    <script defer src="/agent.js"></script>
+  </head>
+<body class="a-page a-form-black">
+  <header class="a-header">
+      <a class="a-link home" href="/" aria-label="Hemograph home">
+        <svg width="28" height="26" viewBox="0 0 129 116" fill="currentColor" aria-hidden="true">
+          <path d="M20 0H51V41H99V0H129V84L99 86V63H51V90L20 92Z M0 101L31 99V116H0Z M79 95L109 93V116H79Z"/>
+        </svg>
+      </a>
+      <nav class="a-nav" aria-label="Hemograph">
+        <a class="a-link" href="/docs/" aria-current="page">Docs</a>
+        <a class="a-link" href="/#benchmarks" aria-label="Benchmarks"><span class="a-wide">Benchmarks</span><span class="a-short">Bench</span></a>
+      </nav>
+      <button class="a-button secondary compact" type="button" data-copy-agent id="copy-agent" aria-label="Copy agent instructions" title="Copy agent instructions" disabled>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 8h13v13H8zM4 16H3V3h13v1"/></svg>
+        <span class="a-wide">Agent instructions</span>
+      </button>
+    </header>
+    <div id="toast" role="status"></div>
+  <main class="wrap">
+  <div class="manual">
+    <div role="navigation" class="toc stack" aria-label="On this page">
       <b>Hemograph docs</b>
       <a href="#install">Install</a>
       <a href="#agent">Agent prompt</a>
@@ -27,7 +65,7 @@
       <a href="#data">Chart types</a>
       <a href="#updates">Live updates</a>
       <a href="#support">Troubleshooting</a>
-    </nav>
+    </div>
     <article class="stack">
       <div class="kicker">Developer guide / v0.1.0</div>
       <h1 class="a-display" id="install">Install Hemograph</h1>
@@ -59,7 +97,7 @@ Mount only in the browser. Use setData for updates and destroy on unmount, inclu
       <div class="codebox">
         <div class="between"><b>HTML</b><button class="a-button secondary" aria-label="Copy container">Copy</button></div>
         <pre>&lt;div id="chart" role="img" aria-label="Requests per minute"
-  style="position:relative;height:320px;background:#0c0c0c"&gt;&lt;/div&gt;</pre>
+  style="color-scheme:dark;position:relative;height:320px;background:var(--color-canvas, Canvas)"&gt;&lt;/div&gt;</pre>
       </div>
       <div class="codebox">
         <div class="between"><b>JavaScript</b><button class="a-button secondary" aria-label="Copy chart example">Copy</button></div>
@@ -101,11 +139,16 @@ chart.setData([...rows, next]);
 
 // In your component’s cleanup handler, call chart.destroy().</pre>
       </div>
-      <h2 class="a-section" id="support">Troubleshooting</h2>
-      <p><strong>Install fails.</strong> If a proxy strips npm headers and you get HTML, run <code>npm install https://hemograph.dev/latest.tgz</code>. If a lockfile hash no longer matches, check the release version and use the pinned URL above.</p>
-      <p><strong>Chart unavailable.</strong> The renderer requires a browser with WebGL 2 and WebAssembly. Catch initialization errors and show a table or text summary. Check the browser console for security policy restrictions.</p>
-      <p><strong>Blank canvas.</strong> Check the container size, timestamps and row format. For fewer than two points, show an empty state. For a working reference, try the <a href="/">Hemograph demo</a>.</p>
     </article>
+  </div>
+  <section class="chapter split" id="support">
+    <h2 class="a-section">Troubleshooting</h2>
+    <div class="a-accordion">
+      <details class="a-details"><summary>Install fails</summary><p>If a proxy strips npm headers and you get HTML, run <code>npm install https://hemograph.dev/latest.tgz</code>. If a lockfile hash no longer matches, check the release version and use the pinned URL above.</p></details>
+      <details class="a-details"><summary>Chart unavailable</summary><p>The renderer requires a browser with WebGL 2 and WebAssembly. Catch initialization errors and show a table or text summary. Check the browser console for security policy restrictions.</p></details>
+      <details class="a-details"><summary>Blank canvas</summary><p>Check the container size, timestamps and row format. For fewer than two points, show an empty state. For a working reference, try the <a href="/">Hemograph demo</a>.</p></details>
+    </div>
+  </section>
   </main>
   <span class="status" role="status"></span>
 </body>

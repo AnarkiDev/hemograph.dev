@@ -57,12 +57,12 @@ const PAD = 2
 const scratch = document.createElement('canvas')
 const writer = () => scratch.getContext('2d')!
 /** A word in the texture, written at this size. Undefined when the texture is full. */
-function word(text: string, font: string, points: number, middle: boolean): Word | undefined {
-  const key = `${font}|${points}|${middle}|${text}`
+function word(text: string, face: string, points: number, middle: boolean): Word | undefined {
+  const key = `${face}|${points}|${middle}|${text}`
   let found = words.get(key)
   if (found) return found
   let c = writer()
-  const own = `${font.replace(/[\d.]+px/, `${points}px`)}`
+  const own = `${face.replace(/[\d.]+px/, `${points}px`)}`
   c.font = own
   const m = c.measureText(text), left = Math.ceil(Math.max(0, m.actualBoundingBoxLeft)) + PAD
   const w = Math.min(SHEET, Math.ceil(Math.max(m.width, m.actualBoundingBoxRight)) + left + PAD), h = Math.ceil(points * 1.7), up = Math.round(h * (middle ? 0.5 : 0.72))
@@ -124,9 +124,10 @@ class Fade {
   }
   addColorStop(at: number, color: string) { this.stops.push([at, color]) }
 }
-const fresh = () => ({
+const defaultFont = () => getComputedStyle(document.documentElement).getPropertyValue('--type-body').trim() || document.createElement('canvas').getContext('2d')!.font
+const fresh = (font = defaultFont()) => ({
   a: 1, b: 0, c: 0, d: 1, e: 0, f: 0, globalAlpha: 1, fillStyle: '#000' as string | Fade, strokeStyle: '#000' as string | Fade, lineWidth: 1,
-  lineCap: 'butt', lineJoin: 'miter', dash: [] as number[], font: '10px sans-serif', textAlign: 'start', textBaseline: 'alphabetic',
+  lineCap: 'butt', lineJoin: 'miter', dash: [] as number[], font, textAlign: 'start', textBaseline: 'alphabetic',
   shadowBlur: 0, shadowColor: '#000', clip: null as null | readonly [number, number, number, number],
 })
 const CAPS = ['butt', 'round', 'square']
@@ -143,7 +144,7 @@ export interface Series {
   bins?: Float32Array
   names?: Uint8Array
   /** Letters in the chart, in CSS pixels. */
-  letters?: { font: string; points: number }
+  letters?: Pick<CanvasRenderingContext2D, 'font'> & { points: number }
 }
 
 export class Pen implements Sink {

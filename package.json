@@ -1,0 +1,13 @@
+{
+  "dependencies": {
+    "@anarkidev/design": "https://anarki.dev/design/anarkidev-design-0.8.0.tgz"
+  },
+  "private": true,
+  "scripts": {
+    "check:design": "npm exec --offline -- anarki-design check index.html agent.css agent.js docs/index.html docs/docs.js docs/docs.css site.css hemograph/product.css hemograph/product.js hemograph/live.js hemograph/chart.js engine ui.css templates.css forms.css ui.js",
+    "build": "sh publish.sh",
+    "check:identity": "npm exec --offline -- anarki-design identity dist/index.html dist/docs/index.html",
+    "check": "npm run check:design && npm run build && npm run check:identity && node verify-assets.mjs",
+    "test": "npm run check"
+  }
+}

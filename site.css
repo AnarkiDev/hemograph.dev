@@ -1,0 +1,4 @@
+/* Product actions on the Hemograph composition. */
+.intro p { font-weight: 700; }
+.intro a.a-button.primary:hover { background: var(--color-text); }
+#benchmarks { overflow: clip; }

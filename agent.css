@@ -1,0 +1,18 @@
+[data-copy-agent]{position:relative}
+[data-copy-agent].copied svg{visibility:hidden}
+[data-copy-agent].copied::before{content:'✓';position:absolute;left:var(--space-4)}
+@container anarki-header (max-width:530px){[data-copy-agent].copied::before{left:auto}}
+#toast {
+  position: fixed;
+  z-index: 5;
+  bottom: var(--space-6);
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--color-text);
+  color: var(--color-ink);
+  border-radius: var(--shape-small);
+  padding: var(--space-2) var(--space-4);
+  font: var(--type-label);
+  pointer-events: none;
+}
+#toast:empty { display: none; }

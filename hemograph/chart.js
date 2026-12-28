@@ -579,12 +579,12 @@ var sheets = 0;
 var PAD = 2;
 var scratch = document.createElement("canvas");
 var writer = () => scratch.getContext("2d");
-function word(text, font, points, middle) {
-  const key = `${font}|${points}|${middle}|${text}`;
+function word(text, face, points, middle) {
+  const key = `${face}|${points}|${middle}|${text}`;
   let found = words.get(key);
   if (found) return found;
   let c = writer();
-  const own = `${font.replace(/[\d.]+px/, `${points}px`)}`;
+  const own = `${face.replace(/[\d.]+px/, `${points}px`)}`;
   c.font = own;
   const m = c.measureText(text), left = Math.ceil(Math.max(0, m.actualBoundingBoxLeft)) + PAD;
   const w = Math.min(SHEET, Math.ceil(Math.max(m.width, m.actualBoundingBoxRight)) + left + PAD), h = Math.ceil(points * 1.7), up = Math.round(h * (middle ? 0.5 : 0.72));
@@ -644,7 +644,8 @@ var Fade = class {
     this.stops.push([at, color]);
   }
 };
-var fresh = () => ({
+var defaultFont = () => getComputedStyle(document.documentElement).getPropertyValue("--type-body").trim() || document.createElement("canvas").getContext("2d").font;
+var fresh = (font = defaultFont()) => ({
   a: 1,
   b: 0,
   c: 0,
@@ -658,7 +659,7 @@ var fresh = () => ({
   lineCap: "butt",
   lineJoin: "miter",
   dash: [],
-  font: "10px sans-serif",
+  font,
   textAlign: "start",
   textBaseline: "alphabetic",
   shadowBlur: 0,

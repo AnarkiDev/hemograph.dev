@@ -4,8 +4,6 @@
   --g: var(--color-muted);
   --w: var(--color-text);
   --pad: var(--layout-product-gutter);
-  --header-height: clamp(76px, 6.6vw, 120px);
-  scroll-padding-top: var(--header-height);
   color-scheme: dark;
   scroll-behavior: smooth;
 }
@@ -39,12 +37,10 @@ button {
 }
 button:hover,
 a:hover,
-header .brand:hover,
 #types button:hover,
 #ranges button:hover {
   color: var(--r);
 }
-header,
 footer,
 .intro,
 .tools,
@@ -54,14 +50,12 @@ footer,
 #ranges,
 .engineTools,
 #markets,
-header .brand,
 footer .brand,
 button,
 .row {
   display: flex;
   align-items: center;
 }
-header,
 footer,
 .intro,
 .tools,
@@ -70,47 +64,15 @@ footer,
 .row {
   justify-content: space-between;
 }
-header,
 footer,
 section {
   padding-inline: var(--pad);
 }
-header {
-  position: sticky;
-  top: 0;
-  z-index: 4;
-  pointer-events: none;
-  container-type: scroll-state;
-  height: var(--header-height);
-}
-header::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 -28px;
-  z-index: -1;
-  background: var(--k);
-  -webkit-mask: linear-gradient(#000 55%, transparent);
-  mask: linear-gradient(#000 55%, transparent);
-}
-header.over-benchmarks::before {
-  background: linear-gradient(175.91deg,
-    var(--k) var(--red-start), var(--r) var(--red-start),
-    var(--r) var(--red-end), var(--k) var(--red-end));
-}
-header.on-red .brand {
-  color: var(--k);
-}
-@container scroll-state(stuck: none) {
-  header > .brand {
-    pointer-events: auto;
-  }
-}
-header > .brand,
 footer .brand {
   min-width: 44px;
   min-height: 44px;
 }
-header svg,
+.hg .a-link.home svg,
 footer svg {
   height: 26px;
   width: auto;
@@ -149,12 +111,8 @@ h1 span + span {
   margin-top: 1.6vw;
 }
 .intro p {
-  font: var(--type-section);
   font-size: clamp(21px, 2.1vw, 42px);
   letter-spacing: -0.03em;
-}
-.intro a.a-button.primary:hover {
-  background: var(--color-text);
 }
 .intro p a {
   color: var(--r);
@@ -251,7 +209,6 @@ body:has(.large) {
   overflow: hidden;
 }
 #benchmarks {
-  overflow: clip;
   background: var(--r);
   color: var(--k);
   margin: 5vw 0 0;
@@ -434,9 +391,6 @@ footer {
   display: none;
 }
 @media (max-width: 720px) {
-  header {
-    font-size: 14px;
-  }
   .hero {
     padding-block: 10vw;
   }
@@ -500,9 +454,6 @@ footer {
   }
 }
 @media (min-width: 950px) and (min-aspect-ratio: 8/5) {
-  :root {
-    --header-height: 5.7vw;
-  }
   .hero {
     padding-block: 2.6vw 3.2vw;
   }
@@ -627,37 +578,6 @@ footer p a:hover {
 }
 
 .hg .a-inverse :focus-visible {outline-color:var(--color-ink)}
-header .gallery-link {
-  margin-left: auto;
-  display: grid;
-  place-items: center;
-  min-height: 44px;
-  min-width: 44px;
-  pointer-events: auto;
-  font: var(--type-label);
-}
-header .gallery-link.on-red {
-  color: var(--k);
-  outline-color: var(--k);
-}
-header .gallery-link.on-red:hover { text-decoration: underline; }
-#copy-agent {
-  pointer-events: auto;
-  margin-left: var(--space-3);
-  color: var(--w);
-}
-#copy-agent svg {
-  height: 16px;
-  fill: none;
-}
-#copy-agent.on-red {
-  background: var(--k);
-  outline-color: var(--k);
-}
-#copy-agent.on-red:hover {
-  color: var(--k);
-  background: var(--w);
-}
 .specimen {display:flow-root;padding-block:20px}
 .specimen #stage {height:370px}
 .specimen #charts:not(.large) #plot {height:300px}
@@ -665,13 +585,4 @@ header .gallery-link.on-red:hover { text-decoration: underline; }
 .specimen .intro {margin:0}
 @media (prefers-reduced-motion:reduce) {
   :root {scroll-behavior:auto}
-}
-#copy-agent span { display: grid; }
-#copy-agent span::before {
-  content: "Agent instructions";
-  visibility: hidden;
-  height: 0;
-}
-@media (max-width: 360px) {
-  #copy-agent { padding-inline: var(--space-2); margin-left: var(--space-1); }
 }

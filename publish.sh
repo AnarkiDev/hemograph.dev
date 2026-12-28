@@ -1,7 +1,9 @@
 #!/bin/sh
 set -eu
 cd "$(dirname "$0")"
-mkdir -p dist/hemograph
+mkdir -p dist/hemograph dist/identity
+cp identity/*.png identity/manifest.json dist/identity/
+cp templates.css site.css agent.css agent.js dist/
 cp favicon.svg favicon.ico apple-touch-icon.png dist/
 cp index.html hemograph-share.png archivo.woff2 archivo-license.txt forms.css ui.css ui.js dist/
 cp hemograph/blood_charts.wasm hemograph/chart.js hemograph/live.js hemograph/product.css hemograph/product.js hemograph/results.json dist/hemograph/
